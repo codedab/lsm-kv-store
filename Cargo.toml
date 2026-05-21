@@ -1,0 +1,30 @@
+[package]
+name = "lsm-kv-store"
+version = "0.1.0"
+edition = "2021"
+description = "Embedded LSM-Tree Key-Value Store with WAL, crash recovery, and concurrent readers/writers"
+authors = ["Carolina Danjuma"]
+
+[[bin]]
+name = "lsm-kv-store"
+path = "src/main.rs"
+
+[lib]
+name = "lsm_kv"
+path = "src/lib.rs"
+
+[dependencies]
+crossbeam = "0.8"
+parking_lot = "0.12"
+crc32fast = "1.3"
+tempfile = "3.8"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3.8"
+
+[profile.release]
+opt-level = 3
+lto = true
